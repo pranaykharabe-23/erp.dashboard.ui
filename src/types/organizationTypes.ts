@@ -16,15 +16,10 @@ export type CreateOrgPayload = {
 };
 
 export type CreateOrgForm = {
-  clientName: string;
-  clientEmail: string;
-  clientWhatsAppNumber: string;
-  clientMobileNumber: string;
-  apiKey: string;
-  country: string;
-  state: string;
-  city: string;
-  addressLine1: string;
-  addressLine2: string;
-  pincode: string;
+  orgName: string;
+  domain: string;
+  ownerName: string;
+  ownerEmail: string;
+  ownerMobileNumber?: string;
+  role: string;
 };

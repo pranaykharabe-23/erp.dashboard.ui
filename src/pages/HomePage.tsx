@@ -1,4 +1,4 @@
-import HompageHeader from "@/components/HompageHeader";
+import HomepageHeader from "@/components/HomepageHeader";
 import { AppSidebar } from "@/components/ui/AppSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Outlet } from "react-router-dom";
@@ -11,7 +11,7 @@ export default function HomePage() {
 
         <div className="flex-1 flex flex-col">
           <div className="sticky top-0 z-20 shrink-0 border-b bg-white">
-            <HompageHeader />
+            <HomepageHeader />
           </div>
           {/* Horizontal Header */}
 

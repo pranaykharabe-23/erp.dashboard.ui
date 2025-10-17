@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import PasswordInput from "@/components/ui/PasswordInput";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export function LoginForm({
   className,
@@ -24,6 +25,11 @@ export function LoginForm({
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
+  const navigate = useNavigate();
+  const handleSubmit = async () => {
+    window.localStorage.setItem("token", 'segoindrig');
+    navigate('/home')
+  }
   return (
     <div className="flex w-full h-full min-h-screen justify-center items-center ">
       <div className="w-80">
@@ -36,7 +42,7 @@ export function LoginForm({
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form>
+              <form onSubmit={handleSubmit}>
                 <FieldGroup>
                   <Field>
                     <FieldLabel htmlFor="email">Email</FieldLabel>

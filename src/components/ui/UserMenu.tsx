@@ -9,9 +9,12 @@ import {
 } from "./card";
 
 function UserMenu() {
+  function handleLogout() {
+    window.localStorage.removeItem('token')
+  }
   return (
-    <Card className="py-2 flex-row rounded-md  items-center ">
-      <CardContent className="px-2">
+    <Card className="py-2 flex-row rounded-md items-center justify-between">
+      <CardContent className="">
         <CardTitle>User Name</CardTitle>
         <CardDescription className="truncate text-xs">
           exmaple@gmail.com
@@ -21,6 +24,7 @@ function UserMenu() {
         <Button
           variant={"outline"}
           className="bg-gray-200 hover:bg-gray-300 cursor-pointer"
+          onClick={handleLogout}
         >
           <LogOut />
         </Button>

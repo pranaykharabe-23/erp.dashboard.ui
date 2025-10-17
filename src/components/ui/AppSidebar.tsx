@@ -13,29 +13,16 @@ import {
 } from "@/components/ui/sidebar";
 import { Separator } from "./separator";
 import UserMenu from "./UserMenu";
+import { PATH } from "@/route/constantPath";
+import { useNavigate } from "react-router-dom";
 
 // Menu items.
 const items = [
   {
     title: "Home",
-    url: "#",
+    url: PATH.HOME,
     icon: Home,
-  },
-  {
-    title: "Inbox",
-    url: "#",
-    icon: Inbox,
-  },
-  {
-    title: "Calendar",
-    url: "#",
-    icon: Calendar,
-  },
-  {
-    title: "Search",
-    url: "#",
-    icon: Search,
-  },
+  },  
   {
     title: "Settings",
     url: "#",
@@ -44,10 +31,14 @@ const items = [
 ];
 
 export function AppSidebar() {
+  const navigate = useNavigate();
+  function handleClick() {
+    navigate(PATH.HOME)
+  }
   return (
     <Sidebar>
       <SidebarHeader className="h-16 flex-row items-center ">
-        <span className="font-bold text-xl">Organization Name</span>
+        <button onClick={handleClick} className="font-bold text-xl">Organization Name</button>
       </SidebarHeader>
       <Separator />
       <SidebarContent className="">
